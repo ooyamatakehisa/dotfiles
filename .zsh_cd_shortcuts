@@ -1,0 +1,4 @@
+alias cdh="cd $HOME/indeed/horizon"
+alias cdsr="cd $HOME/indeed/ScheduleRejection"
+alias cdgb="cd $HOME/Code/gaudi-v3-backend"
+alias cdgf="cd $HOME/Code/gaudi-v3-frontend"

@@ -139,3 +139,27 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
+# Ruby (Homebrew)
+[ -d "/opt/homebrew/opt/ruby/bin" ] && export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+
+# Android SDK
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$PATH"
+fi
+
+# ToolHive
+[ -d "$HOME/.toolhive/bin" ] && export PATH="$HOME/.toolhive/bin:$PATH"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+[ -d "$BUN_INSTALL/bin" ] && export PATH="$BUN_INSTALL/bin:$PATH"
+
+export EDITOR="code --wait"
+
+# Directory shortcuts & environment-specific / local overrides
+[ -f ~/.zsh_cd_shortcuts ] && source ~/.zsh_cd_shortcuts
+[ -f ~/.zshrc.indeed ] && source ~/.zshrc.indeed
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+

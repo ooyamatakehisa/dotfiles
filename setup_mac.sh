@@ -69,16 +69,40 @@ git config --global core.editor vim
 # ==============================
 #  create symbolic link
 # ==============================
-ln -s ~/dotfiles/.vimrc ~/.vimrc
-ln -s ~/dotfiles/.vim ~/.vim
-ln -s ~/dotfiles/.wezterm.lua ~/.wezterm.lua
-ln -s ~/dotfiles/.tmux.conf ~/.tmux.conf
-ln -s ~/dotfiles/.zshrc ~/.zshrc
+DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+ln -sf "$DOTFILES_DIR/.vimrc" ~/.vimrc
+ln -sf "$DOTFILES_DIR/.vim" ~/.vim
+ln -sf "$DOTFILES_DIR/.wezterm.lua" ~/.wezterm.lua
+ln -sf "$DOTFILES_DIR/.tmux.conf" ~/.tmux.conf
+ln -sf "$DOTFILES_DIR/.zshrc" ~/.zshrc
+ln -sf "$DOTFILES_DIR/.zsh_cd_shortcuts" ~/.zsh_cd_shortcuts
 
+# Machine-local & sensitive settings (NOT tracked in Git)
+if [ ! -f ~/.zshrc.local ]; then
+  cp "$DOTFILES_DIR/.zshrc.local.example" ~/.zshrc.local
+  chmod 600 ~/.zshrc.local
+fi
+
+# ==============================
+#  Indeed machine ONLY settings
+# ==============================
+# NOTE: The following settings are for Indeed machines only.
+# Run with `INDEED_MACHINE=1 ./setup_mac.sh` or execute manually on Indeed machines.
+if [ "${INDEED_MACHINE:-0}" = "1" ]; then
+  ln -sf "$DOTFILES_DIR/.zshrc.indeed" ~/.zshrc.indeed
+
+  # override-command (Indeed machine only):
+  # Provide GNU versions of find/grep/sed/xargs under ~/override-command
+  brew install findutils grep gnu-sed
+  mkdir -p ~/override-command
+  ln -sf /opt/homebrew/bin/gfind ~/override-command/find
+  ln -sf /opt/homebrew/bin/ggrep ~/override-command/grep
+  ln -sf /opt/homebrew/bin/gsed ~/override-command/sed
+  ln -sf /opt/homebrew/bin/gxargs ~/override-command/xargs
+fi
 
 # ==============================
 #  ssh setting
 # ==============================
-mkdir ~/.ssh
-mv ./config ~/.ssh
+mkdir -p ~/.ssh

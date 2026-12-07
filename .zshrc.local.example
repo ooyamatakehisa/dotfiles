@@ -1,0 +1,17 @@
+# Machine-local & sensitive shell settings template.
+# Copy this file to ~/.zshrc.local (NOT tracked in Git) and fill in your secrets/local overrides:
+#   cp ~/Code/dotfiles/.zshrc.local.example ~/.zshrc.local
+#   chmod 600 ~/.zshrc.local
+
+# Example: API keys / tokens / credential paths
+# export EXAMPLE_API_KEY="replace-me"
+# export GOOGLE_WORKSPACE_CLI_CREDENTIALS_FILE="$HOME/.config/gws/google_creds.json"
+
+# Example: environment-specific helper functions (e.g. private DB port-forwarding)
+# function prdb() {
+#   aws sso login --profile <your-profile>
+#   aws ssm start-session --profile <your-profile> \
+#     --target '<instance-id>' \
+#     --document-name AWS-StartPortForwardingSessionToRemoteHost \
+#     --parameters '{"host":["<rds-endpoint>"],"portNumber":["5432"],"localPortNumber":["55432"]}'
+# }

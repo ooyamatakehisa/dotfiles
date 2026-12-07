@@ -1,6 +1,25 @@
 # How to set up
 `cd ~`
-`sh ./dotfiles/setup.sh`
+`./Code/dotfiles/setup_mac.sh`
+
+For Indeed machines (also links `.zshrc.indeed` and sets up `~/override-command`):
+`INDEED_MACHINE=1 ./Code/dotfiles/setup_mac.sh`
+
+
+# Local & Sensitive Settings (`~/.zshrc.local`)
+This repository is **public**. Do **not** commit secrets, credentials, private endpoints, or machine-specific keys here.
+
+Instead, put sensitive or machine-local settings (API keys, credential file paths, private DB port-forwarding functions, etc.) in `~/.zshrc.local`, which is automatically sourced by `.zshrc` if present and is not tracked by Git.
+
+A placeholder template is provided at [`.zshrc.local.example`](./.zshrc.local.example):
+```sh
+cp ~/Code/dotfiles/.zshrc.local.example ~/.zshrc.local
+chmod 600 ~/.zshrc.local
+```
+
+# Indeed Machine Only Settings
+- **`.zshrc.indeed`**: Indeed-specific shell setup (e.g. `INDEED_ENV_DIR`, `indeedrc`, AWS CLI completion). Automatically sourced by `.zshrc` when `~/.zshrc.indeed` exists. Link only on Indeed machines (`ln -sf ~/Code/dotfiles/.zshrc.indeed ~/.zshrc.indeed`).
+- **`~/override-command/`**: GNU `find`/`grep`/`sed`/`xargs` symlinks created by `setup_mac.sh` only when `INDEED_MACHINE=1` is set.
 
 
 # What setup.sh does
