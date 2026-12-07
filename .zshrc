@@ -12,17 +12,22 @@ function move_to_trash () {
 }
 
 function gbrm () {
+  setopt localoptions errreturn pipefail
+
+  local branch_to_remove main_branch
+
   branch_to_remove=$(git rev-parse --abbrev-ref HEAD)
   main_branch=$(gb -r | grep HEAD | cut -b 25-)
 
-  echo "=> git checkout $main_branch"
-  git checkout $main_branch
+  printf '=> git checkout %s\n' "$main_branch"
+  git checkout "$main_branch"
 
-  echo "\n\n=> Remove branch: $branch_to_remove"
-  git branch -D $branch_to_remove
+  printf '\n\n=> Remove branch: %s\n' "$branch_to_remove"
+  git branch -D -- "$branch_to_remove"
+
   git fetch -p
 
-  echo "\n\n=> Update $main_branch"
+  printf '\n\n=> Update %s\n' "$main_branch"
   git pull
 }
 

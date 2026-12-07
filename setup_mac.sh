@@ -36,6 +36,8 @@ done
 
 
 brew install neofetch
+brew install asciiquarium
+brew install cmatrix
 
 # ==============================
 #  install GUI apps
